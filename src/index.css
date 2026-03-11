@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+:root {
+  --brightness: 1;
+  --primary: #1F61F7;
+  --accent: #FF5C24;
+  --bg: #E5E5E5;
+  --card-bg: #FFFFFF;
+  --text: #1A1A1A;
+  --text-sub: #888888;
+  font-family: 'Noto Sans JP', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: color-mix(in srgb, #E5E5E5 calc(var(--brightness) * 100%), #1A1A1A);
+  color: color-mix(in srgb, #1A1A1A calc(var(--brightness) * 100%), #333333);
+  transition: background-color 0.5s ease, color 0.5s ease;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 3px;
+}
+
+/* Switch card hover */
+.switch-card:hover {
+  transform: translateY(-2px);
+  border: 1px solid rgba(255, 92, 36, 0.3);
+}
+.switch-card {
+  border: 1px solid transparent;
+}
+
+/* Animations */
+@keyframes pendulum {
+  0% { transform: rotate(-20deg); }
+  50% { transform: rotate(20deg); }
+  100% { transform: rotate(-20deg); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
